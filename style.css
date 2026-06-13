@@ -1,0 +1,591 @@
+/* --- Variables & Fonts --- */
+:root {
+    --mc-green: #52893C;
+    --mc-green-dark: #3a632a;
+    --mc-dirt: #866043;
+    --mc-stone: #7D7D7D;
+    --mc-stone-dark: #5c5c5c;
+    --mc-diamond: #4AEDE9;
+    --mc-dark: #1E1E1E;
+    --mc-text: #E0E0E0;
+    --mc-border: #000000;
+    
+    --font-heading: 'Press Start 2P', cursive;
+    --font-body: 'VT323', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--mc-dark);
+    color: var(--mc-text);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--mc-diamond);
+    margin-bottom: 3rem;
+    font-size: 2rem;
+    text-shadow: 3px 3px 0 #000;
+}
+
+/* --- Minecraft Buttons --- */
+.mc-btn {
+    display: inline-block;
+    background-color: var(--mc-stone);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    padding: 15px 25px;
+    border: 3px solid var(--mc-border);
+    box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.5), inset 4px 4px 0px 0px rgba(255,255,255,0.4);
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.1s;
+    position: relative;
+}
+
+.mc-btn:hover {
+    background-color: var(--mc-green);
+}
+
+.mc-btn:active {
+    transform: scale(0.95);
+    box-shadow: inset 4px 4px 0px 0px rgba(0,0,0,0.5), inset -4px -4px 0px 0px rgba(255,255,255,0.4);
+}
+
+/* --- Navbar --- */
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(30, 30, 30, 0.95);
+    border-bottom: 4px solid var(--mc-stone-dark);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--mc-green);
+    text-shadow: 2px 2px 0 #000;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--mc-diamond);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+}
+
+/* --- Hero Section --- */
+#hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to bottom, #7db3ff 0%, #1E1E1E 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+    background: rgba(0,0,0,0.6);
+    padding: 3rem;
+    border: 4px solid var(--mc-border);
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+}
+
+.server-title {
+    font-size: 4rem;
+    color: var(--mc-green);
+    text-shadow: 4px 4px 0 #000;
+    margin-bottom: 1rem;
+}
+
+.tagline {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.server-status-container {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 15px;
+    height: 15px;
+    background-color: red; /* Default offline */
+    border: 2px solid #000;
+    display: inline-block;
+}
+
+.ip-container {
+    background: var(--mc-stone-dark);
+    padding: 10px;
+    border: 4px solid var(--mc-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ip-text {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--mc-diamond);
+}
+
+.tooltip {
+    visibility: hidden;
+    width: 80px;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; 
+    left: 50%;
+    margin-left: -40px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.6rem;
+}
+
+/* Background Particles (Blocks) */
+.particles {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: var(--mc-dirt);
+    border: 2px solid var(--mc-green);
+    animation: floatUp 10s linear infinite;
+    bottom: -50px;
+    opacity: 0.5;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-110vh) rotate(360deg); }
+}
+
+/* --- Player Count --- */
+#player-count {
+    background-color: var(--mc-dark);
+    text-align: center;
+    border-top: 4px solid var(--mc-green);
+    border-bottom: 4px solid var(--mc-green);
+}
+
+.progress-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.progress-bar-container {
+    background-color: var(--mc-stone-dark);
+    border: 4px solid var(--mc-border);
+    height: 40px;
+    width: 100%;
+    margin-bottom: 1rem;
+    box-shadow: inset 4px 4px 10px rgba(0,0,0,0.8);
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--mc-green);
+    width: 0%; /* updated via JS */
+    transition: width 1s ease-in-out;
+    border-right: 2px solid var(--mc-border);
+}
+
+.player-numbers {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--mc-diamond);
+}
+
+/* --- Grid System --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Cards --- */
+.card {
+    background-color: var(--mc-stone);
+    border: 4px solid var(--mc-border);
+    padding: 2rem;
+    box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.4), 8px 8px 0 rgba(0,0,0,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.4), 12px 12px 0 rgba(0,0,0,0.8);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--mc-diamond);
+}
+
+/* --- Background Textures (Simulated) --- */
+.dirt-bg {
+    background-color: var(--mc-dirt);
+    background-image: radial-gradient(#6c4a30 15%, transparent 16%), radial-gradient(#6c4a30 15%, transparent 16%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+.stone-bg {
+    background-color: var(--mc-stone);
+    background-image: radial-gradient(#5c5c5c 15%, transparent 16%), radial-gradient(#5c5c5c 15%, transparent 16%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+/* --- Rules Accordion --- */
+.accordion-item {
+    background-color: var(--mc-stone-dark);
+    border: 4px solid var(--mc-border);
+    margin-bottom: 1rem;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 1.5rem;
+    background: none;
+    border: none;
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.accordion-header:hover {
+    background-color: var(--mc-green-dark);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background-color: var(--mc-dark);
+}
+
+.accordion-content p {
+    padding: 1.5rem;
+}
+
+/* --- Store --- */
+.rank-card {
+    text-align: center;
+    background-color: var(--mc-dark);
+}
+
+.featured-rank {
+    border-color: var(--mc-diamond);
+    transform: scale(1.05);
+}
+
+.featured-rank:hover {
+    transform: translateY(-10px) scale(1.08);
+}
+
+.price {
+    font-size: 2rem;
+    color: var(--mc-green);
+    margin: 1rem 0;
+    font-family: var(--font-heading);
+}
+
+.rank-card ul {
+    list-style: none;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.rank-card ul li {
+    margin-bottom: 0.5rem;
+}
+.rank-card ul li::before {
+    content: "■ ";
+    color: var(--mc-diamond);
+}
+
+/* --- Leaderboard --- */
+.leaderboard-table-wrapper {
+    overflow-x: auto;
+}
+
+.mc-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--mc-stone-dark);
+    border: 4px solid var(--mc-border);
+}
+
+.mc-table th, .mc-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 4px solid var(--mc-border);
+}
+
+.mc-table th {
+    font-family: var(--font-heading);
+    color: var(--mc-diamond);
+    background-color: var(--mc-dark);
+}
+
+/* --- Gallery --- */
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 4px solid var(--mc-border);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    border: 4px solid var(--mc-border);
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px; right: 40px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- Discord CTA --- */
+.discord-box {
+    text-align: center;
+    background-color: #5865F2; /* Discord Purple/Blue */
+    border: 4px solid var(--mc-border);
+    box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.3);
+}
+
+.discord-box h2 {
+    color: white;
+    text-shadow: none;
+}
+
+.discord-btn {
+    margin-top: 2rem;
+    background-color: white;
+    color: #5865F2;
+}
+
+.discord-btn:hover {
+    background-color: #E0E0E0;
+}
+
+/* --- How to Join --- */
+.steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.step-card {
+    background-color: var(--mc-stone);
+    border: 4px solid var(--mc-border);
+    padding: 2rem;
+    position: relative;
+}
+
+.step-num {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--mc-green);
+    border: 4px solid var(--mc-border);
+    color: white;
+    font-family: var(--font-heading);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+/* --- News --- */
+.news-date {
+    font-size: 1rem;
+    color: var(--mc-stone-dark);
+    margin-bottom: 1rem;
+}
+
+/* --- Footer --- */
+#footer {
+    background-color: var(--mc-dark);
+    border-top: 4px solid var(--mc-green);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.social-links a {
+    color: var(--mc-diamond);
+    text-decoration: none;
+    margin-left: 1rem;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 2rem;
+    background-color: #111;
+    font-size: 1rem;
+}
+
+/* --- Animations (Scroll Reveal) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .server-title { font-size: 2.5rem; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--mc-dark);
+        text-align: center;
+        padding: 2rem 0;
+        border-bottom: 4px solid var(--mc-stone-dark);
+    }
+    .nav-links.active { display: flex; }
+    .hamburger { display: flex; }
+    .nav-btn { display: none; }
+}
+
+@media (max-width: 600px) {
+    .ip-container { flex-direction: column; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .social-links a { margin: 0 0.5rem; }
+}
